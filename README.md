@@ -1,21 +1,24 @@
 # Acme Beauty Salon
 
-Production website for [Acme Beauty Salon](https://acmebeautysalon.vercel.app), 
-a women's beauty salon based in Nagda, Madhya Pradesh.
+Website for [Acme Beauty Salon](https://acmebeautysalon.com), a women's beauty salon in Nagda, Madhya Pradesh, run by Varsha Khandelwal.
 
-## Features
-- Responsive multi-page website
-- GSAP scroll-triggered animations
-- Custom cursor
-- WhatsApp booking integration
-- Full gallery with category filters
-- Owner dashboard (in development)
+## Pages
+- `index.html`: home (hero, rate card, bridal, owner, work reel, reviews, WhatsApp booking builder, visit)
+- `gallery.html`: full gallery with filters (`#bridal`, `#hair-styling`, `#coloring`, `#skincare`, `#nails`) and a lightbox
+- `404.html`: not-found page (Vercel serves it automatically)
 
-## Tech Stack
-HTML · CSS · JavaScript · GSAP · Vercel
+## How it's built
+Plain HTML, one `style.css`, one `script.js`. No build step, no frameworks, no GSAP.
+Fonts: Gloock, Hanken Grotesk, Tiro Devanagari Hindi and Kalam from Google Fonts.
+The marigold toran at the top is `assets/toran.svg`.
 
-## Live Site
-[acmebeautysalon.vercel.app](https://acmebeautysalon.vercel.app)
+## Photos
+Web-sized copies live in `assets/img/` as `NN-640.webp` and `NN-1400.webp`.
+To add a photo, export it at 640px and 1400px wide as WebP (quality ~75) and reference it with `srcset`,
+like the existing ones. Keep originals out of the repo; phone photos are 3 to 5 MB each.
+
+## Hosting
+Vercel, static. `vercel.json` sets long caching for `/assets` and redirects the old `/owner.html` mockup to the home page.
 
 ---
 Built by [Raghav Khandelwal](https://github.com/Lucifer0807)
