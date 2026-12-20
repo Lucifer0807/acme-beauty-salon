@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gallery | Acme Beauty Salon, Nagda</title>
+<title>Bridal makeup &amp; hair photos | Acme Beauty Salon, Nagda</title>
 <meta name="description" content="Real work from Acme Beauty Salon in Nagda: bridal makeup, hair styling, colour, party makeup and nail art. Every photo is a real client.">
 <link rel="canonical" href="https://acmebeautysalon.com/gallery.html">
 <meta name="theme-color" content="#5a0d1c">
@@ -11,11 +11,12 @@
 <meta name="geo.region" content="IN-MP">
 <meta name="geo.placename" content="Nagda, Madhya Pradesh">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gallery | Acme Beauty Salon, Nagda">
+<meta property="og:title" content="Bridal makeup &amp; hair photos | Acme Beauty Salon, Nagda">
 <meta property="og:description" content="Real work from Acme Beauty Salon in Nagda: bridal makeup, hair styling, colour, party makeup and nail art. Every photo is a real client.">
 <meta property="og:url" content="https://acmebeautysalon.com/gallery.html">
 <meta property="og:image" content="https://acmebeautysalon.com/assets/img/og.jpg">
 <meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Acme Beauty Salon">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,6 +46,7 @@
       <a href="index.html#bridal">Bridal</a>
       <a href="gallery.html" aria-current="page">Gallery</a>
       <a href="index.html#reviews">Reviews</a>
+      <a href="index.html#faq">FAQ</a>
       <a href="index.html#visit">Visit</a>
       <a class="btn btn--wa" href="https://wa.me/918982841321?text=Hi%20Varsha%21%20I%20would%20like%20to%20book%20an%20appointment%20at%20Acme%20Beauty%20Salon." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7 3.8Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Book on WhatsApp</a>
       <span class="nav-hi" lang="hi">श्रृंगार · Nagda</span>
@@ -167,29 +169,60 @@
 <script src="script.js" defer></script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BeautySalon",
-  "name": "Acme Beauty Salon",
-  "image": "https://acmebeautysalon.com/assets/img/og.jpg",
-  "url": "https://acmebeautysalon.com",
-  "telephone": "+918982841321",
-  "address": {
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ImageGallery",
+   "@id": "https://acmebeautysalon.com/gallery.html#gallery",
+   "url": "https://acmebeautysalon.com/gallery.html",
+   "name": "Acme Beauty Salon gallery",
+   "description": "Photos of real client work at Acme Beauty Salon, Nagda: bridal makeup, hair styling, hair colour, skin care and nail art.",
+   "inLanguage": "en-IN",
+   "isPartOf": {
+    "@id": "https://acmebeautysalon.com/#website"
+   },
+   "about": {
+    "@id": "https://acmebeautysalon.com/#salon"
+   },
+   "breadcrumb": {
+    "@id": "https://acmebeautysalon.com/gallery.html#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://acmebeautysalon.com/gallery.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://acmebeautysalon.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Gallery",
+     "item": "https://acmebeautysalon.com/gallery.html"
+    }
+   ]
+  },
+  {
+   "@type": "BeautySalon",
+   "@id": "https://acmebeautysalon.com/#salon",
+   "name": "Acme Beauty Salon",
+   "url": "https://acmebeautysalon.com/",
+   "image": "https://acmebeautysalon.com/assets/img/og.jpg",
+   "telephone": "+918982841321",
+   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Shri Ram Colony, Behind Mother Mary School, Jawahar Marg",
     "addressLocality": "Nagda",
     "addressRegion": "Madhya Pradesh",
     "postalCode": "456335",
     "addressCountry": "IN"
-  },
-  "geo": { "@type": "GeoCoordinates", "latitude": 23.4572077, "longitude": 75.4250098 },
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "opens": "10:30", "closes": "19:30"
-  }],
-  "priceRange": "₹₹",
-  "sameAs": ["https://www.instagram.com/acme_beautysalon/", "https://www.facebook.com/AcmeParlour/"],
-  "description": "Women's beauty salon in Nagda, MP: hair styling, colouring, skin care, nail care, waxing, threading and bridal makeup."
+   }
+  }
+ ]
 }
 </script>
 </body>

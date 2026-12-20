@@ -5,7 +5,12 @@ Website for [Acme Beauty Salon](https://acmebeautysalon.com), a women's beauty s
 ## Pages
 - `index.html`: home (hero, rate card, bridal, owner, work reel, reviews, WhatsApp booking builder, visit)
 - `gallery.html`: full gallery with filters (`#bridal`, `#hair-styling`, `#coloring`, `#skincare`, `#nails`) and a lightbox
-- `404.html`: not-found page (Vercel serves it automatically)
+- `404.html`: not-found page (Vercel serves it automatically, set to noindex)
+
+## SEO and AEO
+- `robots.txt` and `sitemap.xml` at the root. Update `lastmod` in the sitemap when a page changes, and add any new page to it.
+- `llms.txt`: plain summary of the business for AI assistants. Keep prices, hours and address in sync with `index.html`.
+- Structured data (JSON-LD) sits at the bottom of each page: BeautySalon, Person, WebSite and FAQPage on the home page; ImageGallery and BreadcrumbList on the gallery. If you edit an FAQ answer, edit it in both the visible FAQ and the JSON-LD.
 
 ## How it's built
 Plain HTML, one `style.css`, one `script.js`. No build step, no frameworks, no GSAP.
