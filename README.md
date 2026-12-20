@@ -5,6 +5,7 @@ Website for [Acme Beauty Salon](https://acmebeautysalon.com), a women's beauty s
 ## Pages
 - `index.html`: home (hero, lookbook wall, rate card, bridal, owner, work reel, reviews, WhatsApp booking builder, visit)
 - `gallery.html`: full gallery with filters (`#bridal`, `#hair-styling`, `#coloring`, `#skincare`, `#nails`) and a lightbox
+- `portfolio.html` (served at `/portfolio` via a rewrite in `vercel.json`): full-screen, swipe-up portfolio of all gallery photos, made to share as a link on WhatsApp. Generated from the gallery's photo list; own `portfolio.css` and `portfolio.js`. Link preview image: `assets/img/og-portfolio.jpg`.
 - `404.html`: not-found page (Vercel serves it automatically, set to noindex)
 
 ## SEO and AEO

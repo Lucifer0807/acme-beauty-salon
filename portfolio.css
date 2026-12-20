@@ -1,0 +1,80 @@
+/* Acme Beauty Salon: shareable portfolio (/portfolio).
+   One look per screen, snap scrolling, made for a phone held up across a counter. */
+:root {
+  --ink: #2a0f14; --night: #1a070b; --paper: #f8f0e3; --rani: #c2185b; --marigold: #f2a007; --haldi: #f6c445; --maroon: #5a0d1c;
+  --f-display: "Gloock", Georgia, serif; --f-body: "Hanken Grotesk", system-ui, sans-serif; --f-hindi: "Tiro Devanagari Hindi", serif;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-snap-type: y mandatory; background: var(--night); }
+body { font-family: var(--f-body); color: var(--paper); background: var(--night); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.hi { font-family: var(--f-hindi); }
+:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 6px; }
+
+/* top bar */
+.pf-bar { position: fixed; z-index: 10; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: max(.9rem, env(safe-area-inset-top)) 1.1rem .9rem; background: linear-gradient(rgba(26, 7, 11, .75), transparent); pointer-events: none; }
+.pf-bar > * { pointer-events: auto; }
+.pf-brand { font-family: var(--f-display); font-size: 1.6rem; text-decoration: none; line-height: 1; }
+.pf-brand em { color: var(--marigold); font-style: normal; }
+.pf-count { font-size: .8rem; letter-spacing: .14em; opacity: .85; font-variant-numeric: tabular-nums; }
+.pf-count b { font-weight: 700; color: var(--haldi); }
+.pf-wa { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border-radius: 999px; background: #1f7a4a; font-weight: 600; font-size: .9rem; text-decoration: none; }
+.pf-wa svg { width: 18px; height: 18px; }
+.pf-progress { position: fixed; z-index: 11; top: 0; left: 0; right: 0; height: 3px; }
+.pf-progress i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--marigold), var(--rani)); transform-origin: left; transform: scaleX(0); transition: transform .5s var(--ease); }
+
+/* every slide is one screen */
+[data-slide] { position: relative; height: 100svh; min-height: 520px; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
+
+/* cover */
+.pf-cover__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; animation: kb 14s var(--ease) both; }
+.pf-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26, 7, 11, .1) 30%, rgba(26, 7, 11, .92) 82%); }
+.pf-cover__text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 1.4rem max(5.5rem, calc(env(safe-area-inset-bottom) + 5rem)); max-width: 640px; }
+.pf-eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--haldi); }
+.pf-cover h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(3.4rem, 15vw, 6.5rem); line-height: .92; letter-spacing: -.02em; margin: .6rem 0 .5rem; }
+.pf-cover h1 em { font-style: italic; color: #f4b6c9; font-size: .62em; }
+.pf-cover .hi { font-size: 1.25rem; color: var(--haldi); }
+.pf-by { margin-top: .8rem; max-width: 34ch; opacity: .85; line-height: 1.5; }
+.pf-hint { position: absolute; z-index: 1; left: 50%; bottom: max(1.4rem, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: .2rem; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; opacity: .8; animation: nudge 1.8s ease-in-out infinite; }
+.pf-hint svg { width: 22px; height: 22px; }
+@keyframes nudge { 50% { transform: translateY(-8px); } }
+@keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+/* chapter cards */
+.pf-chapter { display: grid; place-items: center; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(242, 160, 7, .22), transparent 60%), radial-gradient(ellipse at 50% 110%, rgba(194, 24, 91, .4), transparent 55%), var(--maroon); }
+.pf-chapter__in { padding: 2rem; position: relative; }
+.pf-chapter__in::before { content: ""; position: absolute; inset: -2.5rem -1rem; border: 1.5px solid rgba(242, 160, 7, .55); border-radius: 999px 999px 18px 18px; }
+.pf-num { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--haldi); }
+.pf-chapter h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(3rem, 13vw, 6rem); line-height: .95; margin: .8rem 0 .4rem; }
+.pf-chapter .hi { font-size: 1.6rem; color: #f4b6c9; }
+.pf-sub { margin-top: .8rem; opacity: .75; }
+
+/* photo slides */
+.pf-shot { display: grid; place-items: center; background: var(--night); }
+.pf-bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none; object-fit: cover; filter: blur(34px) saturate(1.3) brightness(.55); transform: scale(1.1); }
+.pf-img { position: relative; z-index: 1; width: min(100%, calc((100svh - 12rem) * .75)); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 0; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8); transform: scale(.94); opacity: .4; transition: transform 1.2s var(--ease), opacity .8s var(--ease); margin-top: -1.5rem; }
+.pf-shot.is-on .pf-img { transform: none; opacity: 1; }
+@media (min-width: 560px) { .pf-img { border-radius: 14px; } }
+.pf-shot figcaption { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 2.4rem 1.3rem max(1.3rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(26, 7, 11, .9)); text-align: center; opacity: 0; transform: translateY(10px); transition: all .7s .25s var(--ease); }
+.pf-shot.is-on figcaption { opacity: 1; transform: none; }
+.pf-shot figcaption b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 1.5rem; color: var(--haldi); }
+.pf-shot figcaption span { display: block; font-size: .88rem; opacity: .8; max-width: 44ch; margin: .2rem auto 0; line-height: 1.4; }
+
+/* end card */
+.pf-end { display: grid; place-items: center; text-align: center; background: radial-gradient(ellipse at 50% 100%, rgba(242, 160, 7, .25), transparent 60%), var(--ink); }
+.pf-end__in { padding: 2rem 1.4rem; display: flex; flex-direction: column; align-items: center; }
+.pf-end h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(3rem, 13vw, 5.6rem); line-height: .95; margin: .8rem 0 .4rem; }
+.pf-end h2 em { color: var(--rani); }
+.pf-end .hi { font-size: 1.4rem; color: var(--haldi); }
+.pf-btn { margin-top: 2rem; display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.6rem; border-radius: 999px; background: #1f7a4a; box-shadow: 0 4px 0 #0f4a2b; font-weight: 600; font-size: 1.05rem; text-decoration: none; }
+.pf-btn svg { width: 22px; height: 22px; }
+.pf-link { margin-top: 1.4rem; font-size: .95rem; opacity: .85; }
+.pf-end address { margin-top: 2.2rem; font-style: normal; font-size: .85rem; opacity: .6; line-height: 1.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-snap-type: y proximity; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .pf-img { transform: none; opacity: 1; } .pf-shot figcaption { opacity: 1; transform: none; }
+}
