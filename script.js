@@ -82,6 +82,15 @@
     reel.scrollBy({ left: +b.dataset.reel * reel.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
+  /* ---------- lookbook pause ---------- */
+  const look = $('[data-lookbook]');
+  const lookBtn = $('[data-lookbook-pause]');
+  if (look && lookBtn) lookBtn.addEventListener('click', () => {
+    const paused = look.classList.toggle('is-paused');
+    lookBtn.setAttribute('aria-pressed', String(paused));
+    lookBtn.querySelector('.sr-only').textContent = paused ? 'Play the moving photos' : 'Pause the moving photos';
+  });
+
   /* ---------- booking message builder ---------- */
   const form = $('[data-booker]');
   if (form) {
@@ -117,7 +126,7 @@
     const apply = (cat, push) => {
       if (!btns.some((b) => b.dataset.filter === cat)) cat = 'all';
       btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
-      figs.forEach((f) => (f.hidden = cat !== 'all' && f.dataset.cat !== cat));
+      figs.forEach((f) => (f.hidden = cat !== 'all' && !f.dataset.cat.split(' ').includes(cat)));
       if (push) history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
     };
     btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter, true)));
