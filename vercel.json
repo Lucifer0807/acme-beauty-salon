@@ -9,6 +9,16 @@
       "source": "/owner",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/review",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJH3czA2l1ZDkRmD9kWMzs8ds",
+      "permanent": false
+    },
+    {
+      "source": "/reviews",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJH3czA2l1ZDkRmD9kWMzs8ds",
+      "permanent": false
     }
   ],
   "headers": [
